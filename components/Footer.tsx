@@ -1,18 +1,23 @@
 import Link from "next/link";
 import Image from "next/image";
 
+const links = [
+  { href: "/", label: "Hem" },
+  { href: "/om-oss", label: "Om oss" },
+  { href: "/kurser", label: "Kurser & priser" },
+  { href: "/kontakt", label: "Kontakt" },
+  { href: "/logga-in", label: "Elevportal" },
+];
+
 export default function Footer() {
   return (
-    <footer className="bg-[#1A1520] text-white">
-      {/* Decorative top border */}
-      <div className="h-1 w-full" style={{ background: "linear-gradient(90deg, #7B3FB0, #5C2D8A)" }} />
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {/* Brand */}
+    <footer className="bg-ink text-ivory">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr] gap-10">
+          {/* Varumärke */}
           <div>
-            <Link href="/" className="flex items-center gap-3 mb-4">
-              <div className="w-14 h-14 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
+            <Link href="/" className="flex items-center gap-3 mb-5">
+              <div className="w-14 h-14 rounded-xl bg-ivory p-1.5 flex items-center justify-center shrink-0">
                 <Image
                   src="/images/logo.png"
                   alt="Korancenter logga"
@@ -22,34 +27,24 @@ export default function Footer() {
                 />
               </div>
               <div>
-                <p className="font-bold text-lg leading-tight">
-                  Koran<span style={{ color: "#C49BD3" }}>center</span>
+                <p className="font-serif text-xl leading-tight">
+                  Koran<span className="text-brand-light">center</span>
                 </p>
-                <p className="text-xs text-gray-400">Lär dig Koranen</p>
+                <p className="text-xs text-ivory/50">Lär dig Koranen</p>
               </div>
             </Link>
-            <p className="text-sm text-gray-400 leading-relaxed">
-              Ett professionellt online-institut för kvinnor som vill lära sig läsa och memorera Koranen – med
-              utbildade, kvinnliga lärare.
+            <p className="text-sm text-ivory/60 leading-relaxed max-w-sm">
+              Koranundervisning online för kvinnor – med kvinnliga lärare som har sanad och ijaza.
             </p>
           </div>
 
-          {/* Navigation */}
+          {/* Sidor */}
           <div>
-            <h3 className="font-semibold text-sm uppercase tracking-wider text-gray-300 mb-4">Sidor</h3>
-            <ul className="space-y-2">
-              {[
-                { href: "/", label: "Hem" },
-                { href: "/om-oss", label: "Om oss" },
-                { href: "/kurser", label: "Kurser & Priser" },
-                { href: "/kontakt", label: "Kontakt" },
-                { href: "/logga-in", label: "Elevportal" },
-              ].map((link) => (
+            <h3 className="font-serif text-lg text-gold-light mb-4">Sidor</h3>
+            <ul className="space-y-1">
+              {links.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-gray-400 hover:text-white transition-colors"
-                  >
+                  <Link href={link.href} className="inline-block py-1 text-sm text-ivory/70 hover:text-ivory transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -57,30 +52,21 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
+          {/* Kontakt */}
           <div>
-            <h3 className="font-semibold text-sm uppercase tracking-wider text-gray-300 mb-4">Kontakt</h3>
-            <ul className="space-y-2 text-sm text-gray-400">
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-                <a href="mailto:info@korancenter.se" className="hover:text-white transition-colors">
-                  info@korancenter.se
-                </a>
-              </li>
-            </ul>
-            <div className="mt-6">
-              <p className="text-xs text-gray-500">Undervisning sker online via videosamtal.</p>
-            </div>
+            <h3 className="font-serif text-lg text-gold-light mb-4">Kontakt</h3>
+            <a href="mailto:info@korancenter.se" className="text-sm text-ivory/80 hover:text-ivory underline underline-offset-4 decoration-ivory/30 hover:decoration-ivory transition-colors">
+              info@korancenter.se
+            </a>
+            <p className="text-sm text-ivory/50 mt-4">Undervisning sker online via videosamtal.</p>
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+        <div className="mt-12 pt-6 border-t border-ivory/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ivory/60">
           <p>&copy; {new Date().getFullYear()} Korancenter. Alla rättigheter förbehållna.</p>
           <div className="flex gap-4">
-            <Link href="/integritetspolicy" className="hover:text-gray-300 transition-colors">Integritetspolicy</Link>
-            <Link href="/villkor" className="hover:text-gray-300 transition-colors">Villkor</Link>
+            <Link href="/integritetspolicy" className="inline-block py-1 hover:text-ivory transition-colors">Integritetspolicy</Link>
+            <Link href="/villkor" className="inline-block py-1 hover:text-ivory transition-colors">Villkor</Link>
           </div>
         </div>
       </div>

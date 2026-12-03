@@ -1,38 +1,34 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { PageHeader } from "@/components/Arch";
 
 export default function Integritetspolicy() {
   return (
     <>
       <Navbar />
-      <main className="flex-1 bg-white">
-        <section className="py-16" style={{ background: "linear-gradient(135deg, #1A1520 0%, #2E1A47 100%)" }}>
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl font-bold text-white mb-4">Integritetspolicy</h1>
-            <p className="text-white/60 text-sm">Senast uppdaterad: maj 2026</p>
-          </div>
-        </section>
+      <main className="flex-1 bg-ivory text-ink">
+        <PageHeader eyebrow="Senast uppdaterad: maj 2026" title="Integritetspolicy" narrow />
 
         <section className="py-16">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-gray max-w-none">
-            <div className="space-y-10 text-gray-700 leading-relaxed">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="space-y-10 text-ink/80 leading-relaxed">
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">1. Personuppgiftsansvarig</h2>
+                <h2 className="font-serif text-2xl mb-3">1. Personuppgiftsansvarig</h2>
                 <p>
                   Korancenter är personuppgiftsansvarig för behandlingen av dina personuppgifter. Vid frågor om
                   hur vi hanterar dina uppgifter är du välkommen att kontakta oss på{" "}
-                  <a href="mailto:info@korancenter.se" className="underline" style={{ color: "#7B3FB0" }}>
+                  <a href="mailto:info@korancenter.se" className="text-brand link-underline">
                     info@korancenter.se
                   </a>.
                 </p>
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">2. Vilka uppgifter samlar vi in?</h2>
+                <h2 className="font-serif text-2xl mb-3">2. Vilka uppgifter samlar vi in?</h2>
                 <p>Vi samlar in följande kategorier av personuppgifter:</p>
-                <ul className="list-disc pl-6 mt-3 space-y-2">
+                <ul className="list-disc pl-6 marker:text-brand mt-3 space-y-2">
                   <li><strong>Kontaktuppgifter:</strong> namn, e-postadress och telefonnummer</li>
                   <li><strong>Adressuppgifter:</strong> gatuadress, postnummer och ort (vid ansökan)</li>
                   <li><strong>Utbildningsinformation:</strong> tidigare erfarenhet av koranstudier</li>
@@ -43,9 +39,9 @@ export default function Integritetspolicy() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">3. Varför behandlar vi dina uppgifter?</h2>
+                <h2 className="font-serif text-2xl mb-3">3. Varför behandlar vi dina uppgifter?</h2>
                 <p>Vi behandlar dina personuppgifter för följande ändamål:</p>
-                <ul className="list-disc pl-6 mt-3 space-y-2">
+                <ul className="list-disc pl-6 marker:text-brand mt-3 space-y-2">
                   <li>Hantera din kursansökan och enrollering</li>
                   <li>Tillhandahålla elevportal med lektionsmaterial och schema</li>
                   <li>Möjliggöra kommunikation mellan elever och lärare</li>
@@ -56,7 +52,7 @@ export default function Integritetspolicy() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">4. Rättslig grund</h2>
+                <h2 className="font-serif text-2xl mb-3">4. Rättslig grund</h2>
                 <p>
                   Vi behandlar dina personuppgifter med stöd av avtal (för att fullgöra kursavtalet),
                   berättigat intresse (för att administrera verksamheten) samt samtycke (för
@@ -65,7 +61,7 @@ export default function Integritetspolicy() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">5. Hur länge sparar vi dina uppgifter?</h2>
+                <h2 className="font-serif text-2xl mb-3">5. Hur länge sparar vi dina uppgifter?</h2>
                 <p>
                   Vi sparar dina uppgifter så länge som ditt konto är aktivt eller så länge det krävs för
                   att fullgöra ändamålen ovan. Bokföringsuppgifter sparas i enlighet med
@@ -74,9 +70,9 @@ export default function Integritetspolicy() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">6. Tredje parter</h2>
+                <h2 className="font-serif text-2xl mb-3">6. Tredje parter</h2>
                 <p>Vi delar uppgifter med följande tjänsteleverantörer:</p>
-                <ul className="list-disc pl-6 mt-3 space-y-2">
+                <ul className="list-disc pl-6 marker:text-brand mt-3 space-y-2">
                   <li><strong>Supabase</strong> – databas och autentisering (EU-datalagring)</li>
                   <li><strong>Klarna</strong> – betalningshantering</li>
                   <li><strong>Resend</strong> – e-postutskick</li>
@@ -89,9 +85,9 @@ export default function Integritetspolicy() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">7. Dina rättigheter</h2>
+                <h2 className="font-serif text-2xl mb-3">7. Dina rättigheter</h2>
                 <p>Enligt GDPR har du rätt att:</p>
-                <ul className="list-disc pl-6 mt-3 space-y-2">
+                <ul className="list-disc pl-6 marker:text-brand mt-3 space-y-2">
                   <li>Få tillgång till de uppgifter vi behandlar om dig</li>
                   <li>Begära rättelse av felaktiga uppgifter</li>
                   <li>Begära radering av dina uppgifter (&quot;rätten att bli glömd&quot;)</li>
@@ -101,17 +97,17 @@ export default function Integritetspolicy() {
                 </ul>
                 <p className="mt-3">
                   För att utöva dina rättigheter, kontakta oss på{" "}
-                  <a href="mailto:info@korancenter.se" className="underline" style={{ color: "#7B3FB0" }}>
+                  <a href="mailto:info@korancenter.se" className="text-brand link-underline">
                     info@korancenter.se
                   </a>. Du har även rätt att lämna klagomål till{" "}
-                  <a href="https://www.imy.se" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "#7B3FB0" }}>
+                  <a href="https://www.imy.se" target="_blank" rel="noopener noreferrer" className="text-brand link-underline">
                     Integritetsskyddsmyndigheten (IMY)
                   </a>.
                 </p>
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">8. Cookies</h2>
+                <h2 className="font-serif text-2xl mb-3">8. Cookies</h2>
                 <p>
                   Vi använder nödvändiga cookies för att hantera din inloggningssession. Inga
                   spårningscookies eller tredjepartscookies för reklam används.
@@ -119,17 +115,17 @@ export default function Integritetspolicy() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">9. Kontakt</h2>
+                <h2 className="font-serif text-2xl mb-3">9. Kontakt</h2>
                 <p>
                   Vid frågor om denna policy, kontakta oss på{" "}
-                  <a href="mailto:info@korancenter.se" className="underline" style={{ color: "#7B3FB0" }}>
+                  <a href="mailto:info@korancenter.se" className="text-brand link-underline">
                     info@korancenter.se
                   </a>.
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-gray-100">
-                <Link href="/" className="text-sm font-medium" style={{ color: "#7B3FB0" }}>
+              <div className="pt-4 border-t border-sand">
+                <Link href="/" className="text-sm font-medium text-brand link-underline">
                   ← Tillbaka till startsidan
                 </Link>
               </div>

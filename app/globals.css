@@ -16,6 +16,26 @@
   --color-primary-dark: #5C2D8A;
   --color-primary-light: #F5EEFF;
   --color-dark: #1A1520;
+  --color-ivory: #FBF7F0;
+  --color-parchment: #F3EADB;
+  --color-sand: #E6D7BE;
+  --color-ink: #231B2B;
+  --color-brand: #6B35A0;
+  --color-brand-light: #A47BD0;
+  --color-brand-soft: #EDE3F7;
+  --color-brand-dark: #5A2C88;
+  /* Djup plommon – för enstaka mörka färgytor (ivory-text: 12.7:1) */
+  --color-plum: #3E1E5E;
+  /* Guld från bokens sidor i logotypen.
+     gold: endast dekor/stora element (3:1 mot ivory)
+     gold-deep: liten text på ljus botten (5.5:1 mot ivory)
+     gold-light: på plum/ink (6.9:1 mot plum) */
+  --color-gold: #B7862E;
+  --color-gold-deep: #8A5A1C;
+  --color-gold-light: #D9B56B;
+  --color-gold-soft: #F6ECD6;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-arabic: var(--font-amiri), "Traditional Arabic", serif;
 }
 
 * {
@@ -27,19 +47,65 @@ html {
 }
 
 body {
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  /* next/font registrerar Inter under ett genererat namn – använd variabeln, inte "Inter". */
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   color: var(--text);
   background: #fff;
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #EDE3F7;
+  color: #231B2B;
+}
+
+:focus-visible {
+  outline: 2px solid #6B35A0;
+  outline-offset: 3px;
+}
+
+/* Rubriker utan ensamma ord på sista raden, brödtext utan horungar. */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p, li, dd {
+  text-wrap: pretty;
+}
+
+/* Dölj standardpilen i <details>, vi ritar egen. */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Textlänk med understrykning som mörknar vid hover. */
+@utility link-underline {
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--color-sand);
+  transition: color 150ms ease-out, text-decoration-color 150ms ease-out;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #F3EADB;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--primary);
+  background: #6B35A0;
   border-radius: 3px;
 }

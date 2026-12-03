@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { ArchMark, PageHeader } from "@/components/Arch";
 
 export default function Kontakt() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
@@ -30,159 +32,137 @@ export default function Kontakt() {
     }
   };
 
+  const fieldCls = "w-full bg-white px-4 py-2.5 rounded-lg border border-sand text-sm focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20";
+  const labelCls = "block text-sm font-medium text-ink/70 mb-1.5";
+
   return (
     <>
       <Navbar />
-      <main className="flex-1">
-        {/* Hero */}
-        <section className="py-20" style={{ background: "linear-gradient(135deg, #1A1520 0%, #2E1A47 100%)" }}>
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6">Kontakt</h1>
-            <p className="text-white/70 text-lg">
-              Har du frågor? Hör av dig – vi svarar inom ett dygn.
-            </p>
-          </div>
-        </section>
+      <main className="flex-1 bg-ivory text-ink">
+        <PageHeader
+          eyebrow="Kontakt"
+          title="Hör av dig"
+          lead="Har du frågor om kurser, nivåer eller betalning? Skriv till oss – vi svarar inom ett dygn."
+        />
 
-        <section className="py-20 bg-gray-50">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
-              {/* Kontaktinfo */}
-              <div className="lg:col-span-2 space-y-6">
-                <div>
-                  <h2 className="text-2xl font-bold text-gray-900 mb-2">Kontaktuppgifter</h2>
-                  <p className="text-gray-500 text-sm">Vi finns alltid tillgängliga för att svara på dina frågor.</p>
+        <section>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 grid lg:grid-cols-[1fr_1.5fr] gap-12 lg:gap-20 items-start">
+            {/* Kontaktuppgifter */}
+            <div>
+              <h2 className="font-serif text-2xl mb-6">Kontaktuppgifter</h2>
+              <dl className="divide-y divide-sand border-y border-sand">
+                <div className="py-4">
+                  <dt className="text-sm text-ink/60 mb-0.5">E-post</dt>
+                  <dd>
+                    <a href="mailto:info@korancenter.se" className="font-medium text-brand link-underline">
+                      info@korancenter.se
+                    </a>
+                  </dd>
                 </div>
-
-                <div className="space-y-4">
-                  <div className="flex items-start gap-4 bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
-                    <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: "#F5EEFF", color: "#7B3FB0" }}>
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-0.5">E-post</p>
-                      <a href="mailto:info@korancenter.se" className="text-sm font-medium text-gray-800 hover:text-[#7B3FB0]">
-                        info@korancenter.se
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4 bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
-                    <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: "#F5EEFF", color: "#7B3FB0" }}>
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-0.5">Svarstid</p>
-                      <p className="text-sm font-medium text-gray-800">Inom 24 timmar</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4 bg-white rounded-xl p-4 border border-gray-100 shadow-sm">
-                    <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: "#F5EEFF", color: "#7B3FB0" }}>
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-0.5">Undervisning</p>
-                      <p className="text-sm font-medium text-gray-800">100% online</p>
-                    </div>
-                  </div>
+                <div className="py-4">
+                  <dt className="text-sm text-ink/60 mb-0.5">Svarstid</dt>
+                  <dd className="font-medium">Inom 24 timmar</dd>
                 </div>
+                <div className="py-4">
+                  <dt className="text-sm text-ink/60 mb-0.5">Undervisning</dt>
+                  <dd className="font-medium">Helt online, via videosamtal</dd>
+                </div>
+              </dl>
+              <p className="text-ink/70 leading-relaxed mt-6">
+                Vill du börja läsa? Du kan också gå direkt till{" "}
+                <Link href="/kurser" className="font-medium text-brand link-underline">
+                  kurserna
+                </Link>{" "}
+                och skicka en ansökan.
+              </p>
+            </div>
 
-              </div>
+            {/* Kontaktformulär */}
+            <div className="bg-white rounded-2xl border border-sand p-7 sm:p-9">
+              <h2 className="font-serif text-2xl mb-6">Skicka ett meddelande</h2>
 
-              {/* Kontaktformulär */}
-              <div className="lg:col-span-3">
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
-                  <h2 className="text-2xl font-bold text-gray-900 mb-6">Skicka meddelande</h2>
-
-                  {status === "success" ? (
-                    <div className="text-center py-12">
-                      <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: "#F5EEFF" }}>
-                        <svg className="w-8 h-8" style={{ color: "#7B3FB0" }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                        </svg>
-                      </div>
-                      <h3 className="text-lg font-semibold text-gray-900 mb-2">Meddelande skickat!</h3>
-                      <p className="text-gray-500 text-sm">Vi återkommer inom 24 timmar. Tack för ditt meddelande.</p>
+              {status === "success" ? (
+                <div className="text-center py-10">
+                  <ArchMark className="w-8 h-12 mx-auto mb-4" />
+                  <h3 className="font-serif text-2xl mb-2">Tack för ditt meddelande</h3>
+                  <p className="text-ink/70">Vi återkommer inom 24 timmar. Titta gärna i skräpposten om svaret dröjer.</p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label htmlFor="kontakt-namn" className={labelCls}>Namn</label>
+                      <input
+                        id="kontakt-namn"
+                        type="text"
+                        autoComplete="name"
+                        required
+                        value={form.name}
+                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                        placeholder="Ditt namn"
+                        className={fieldCls}
+                      />
                     </div>
-                  ) : (
-                    <form onSubmit={handleSubmit} className="space-y-5">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1.5">Namn</label>
-                          <input
-                            type="text"
-                            required
-                            value={form.name}
-                            onChange={(e) => setForm({ ...form, name: e.target.value })}
-                            placeholder="Ditt namn"
-                            className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:border-transparent"
-                            style={{ "--tw-ring-color": "#7B3FB0" } as React.CSSProperties}
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1.5">E-post</label>
-                          <input
-                            type="email"
-                            required
-                            value={form.email}
-                            onChange={(e) => setForm({ ...form, email: e.target.value })}
-                            placeholder="din@epost.se"
-                            className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:border-transparent"
-                          />
-                        </div>
-                      </div>
+                    <div>
+                      <label htmlFor="kontakt-epost" className={labelCls}>E-post</label>
+                      <input
+                        id="kontakt-epost"
+                        type="email"
+                        autoComplete="email"
+                        required
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        placeholder="din@epost.se"
+                        className={fieldCls}
+                      />
+                    </div>
+                  </div>
 
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">Ämne</label>
-                        <select
-                          value={form.subject}
-                          onChange={(e) => setForm({ ...form, subject: e.target.value })}
-                          required
-                          className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:border-transparent bg-white"
-                        >
-                          <option value="">Välj ett ämne</option>
-                          <option value="Fråga om kurs">Fråga om kurs</option>
-                          <option value="Betalningsfråga">Betalningsfråga</option>
-                          <option value="Teknisk support">Teknisk support</option>
-                          <option value="Övrigt">Övrigt</option>
-                        </select>
-                      </div>
+                  <div>
+                    <label htmlFor="kontakt-amne" className={labelCls}>Ämne</label>
+                    <select
+                      id="kontakt-amne"
+                      value={form.subject}
+                      onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                      required
+                      className={fieldCls}
+                    >
+                      <option value="">Välj ett ämne</option>
+                      <option value="Fråga om kurs">Fråga om kurs</option>
+                      <option value="Betalningsfråga">Betalningsfråga</option>
+                      <option value="Teknisk support">Teknisk support</option>
+                      <option value="Övrigt">Övrigt</option>
+                    </select>
+                  </div>
 
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1.5">Meddelande</label>
-                        <textarea
-                          required
-                          value={form.message}
-                          onChange={(e) => setForm({ ...form, message: e.target.value })}
-                          placeholder="Berätta gärna lite om dig och vad du är intresserad av..."
-                          rows={5}
-                          className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:border-transparent resize-none"
-                        />
-                      </div>
+                  <div>
+                    <label htmlFor="kontakt-meddelande" className={labelCls}>Meddelande</label>
+                    <textarea
+                      id="kontakt-meddelande"
+                      required
+                      value={form.message}
+                      onChange={(e) => setForm({ ...form, message: e.target.value })}
+                      placeholder="Berätta gärna lite om dig och vad du är intresserad av..."
+                      rows={5}
+                      className={`${fieldCls} resize-none`}
+                    />
+                  </div>
 
-                      {status === "error" && (
-                        <p className="text-red-500 text-sm">Något gick fel. Försök igen eller mejla oss direkt.</p>
-                      )}
-
-                      <button
-                        type="submit"
-                        disabled={status === "loading"}
-                        className="w-full py-3 rounded-xl font-semibold text-white transition-all hover:opacity-90 active:scale-95 disabled:opacity-60"
-                        style={{ backgroundColor: "#7B3FB0" }}
-                      >
-                        {status === "loading" ? "Skickar..." : "Skicka meddelande"}
-                      </button>
-                    </form>
+                  {status === "error" && (
+                    <p className="text-red-700 text-sm">
+                      Något gick fel. Försök igen eller mejla oss direkt på info@korancenter.se.
+                    </p>
                   )}
-                </div>
-              </div>
+
+                  <button
+                    type="submit"
+                    disabled={status === "loading"}
+                    className="w-full py-3 rounded-full font-semibold text-white bg-brand transition-colors hover:bg-brand-dark active:translate-y-px disabled:opacity-60"
+                  >
+                    {status === "loading" ? "Skickar..." : "Skicka meddelande"}
+                  </button>
+                </form>
+              )}
             </div>
           </div>
         </section>

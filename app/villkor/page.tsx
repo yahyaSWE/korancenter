@@ -1,25 +1,21 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { PageHeader } from "@/components/Arch";
 
 export default function Villkor() {
   return (
     <>
       <Navbar />
-      <main className="flex-1 bg-white">
-        <section className="py-16" style={{ background: "linear-gradient(135deg, #1A1520 0%, #2E1A47 100%)" }}>
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl font-bold text-white mb-4">Allmänna villkor</h1>
-            <p className="text-white/60 text-sm">Senast uppdaterade: maj 2026</p>
-          </div>
-        </section>
+      <main className="flex-1 bg-ivory text-ink">
+        <PageHeader eyebrow="Senast uppdaterade: maj 2026" title="Allmänna villkor" narrow />
 
         <section className="py-16">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="space-y-10 text-gray-700 leading-relaxed">
+            <div className="space-y-10 text-ink/80 leading-relaxed">
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">1. Om tjänsten</h2>
+                <h2 className="font-serif text-2xl mb-3">1. Om tjänsten</h2>
                 <p>
                   Korancenter erbjuder onlinebaserad koranundervisning för kvinnor via vår digitala plattform.
                   Undervisningen sker via videosamtal och kompletteras med material i elevportalen.
@@ -28,7 +24,7 @@ export default function Villkor() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">2. Anmälan och godkännande</h2>
+                <h2 className="font-serif text-2xl mb-3">2. Anmälan och godkännande</h2>
                 <p>
                   Kursanmälan sker via vår webbplats. En ansökan granskas av administratören och kan
                   godkännas, nekas eller hänvisas till en annan kursnivå. Anmälan är bindande när
@@ -37,7 +33,7 @@ export default function Villkor() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">3. Betalning</h2>
+                <h2 className="font-serif text-2xl mb-3">3. Betalning</h2>
                 <p>
                   Kursavgiften betalas månadsvis i förskott via Stripe (kort) eller Klarna.
                   Avgiften debiteras automatiskt vid varje ny betalningsperiod. Priserna anges
@@ -46,8 +42,8 @@ export default function Villkor() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">4. Avbokning och uppsägning</h2>
-                <ul className="list-disc pl-6 space-y-2">
+                <h2 className="font-serif text-2xl mb-3">4. Avbokning och uppsägning</h2>
+                <ul className="list-disc pl-6 marker:text-brand space-y-2">
                   <li>
                     <strong>Avbokning av lektion:</strong> Meddela läraren minst 24 timmar i förväg.
                     Lektioner som missas utan föranmälan ersätts ej.
@@ -65,7 +61,7 @@ export default function Villkor() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">5. Missad lektion</h2>
+                <h2 className="font-serif text-2xl mb-3">5. Missad lektion</h2>
                 <p>
                   Om du missar en lektion utan föranmälan erbjuds ingen ersättningslektion.
                   Vid sjukdom eller force majeure – kontakta läraren snarast möjligt, så gör vi
@@ -74,11 +70,11 @@ export default function Villkor() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">6. Uppförandekod</h2>
+                <h2 className="font-serif text-2xl mb-3">6. Uppförandekod</h2>
                 <p>
                   Korancenter är en trygg och respektfull miljö. Alla deltagare förväntas:
                 </p>
-                <ul className="list-disc pl-6 mt-3 space-y-2">
+                <ul className="list-disc pl-6 marker:text-brand mt-3 space-y-2">
                   <li>Behandla lärare och medstudenter med respekt</li>
                   <li>Hålla avtalade lektionstider</li>
                   <li>Använda plattformen enbart för utbildningssyfte</li>
@@ -90,7 +86,7 @@ export default function Villkor() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">7. Immateriella rättigheter</h2>
+                <h2 className="font-serif text-2xl mb-3">7. Immateriella rättigheter</h2>
                 <p>
                   Allt material i elevportalen – inklusive PDF:er, videos och ljud – tillhör Korancenter
                   och/eller respektive lärare. Materialet får ej spridas, kopieras eller användas
@@ -99,7 +95,7 @@ export default function Villkor() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">8. Ansvarsbegränsning</h2>
+                <h2 className="font-serif text-2xl mb-3">8. Ansvarsbegränsning</h2>
                 <p>
                   Korancenter ansvarar ej för tekniska störningar utanför vår kontroll, t.ex.
                   internetavbrott eller driftstörningar hos tredjepartsleverantörer. Vi förbehåller
@@ -109,7 +105,7 @@ export default function Villkor() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">9. Ändringar av villkor</h2>
+                <h2 className="font-serif text-2xl mb-3">9. Ändringar av villkor</h2>
                 <p>
                   Vi förbehåller oss rätten att uppdatera dessa villkor. Väsentliga ändringar meddelas
                   via e-post minst 30 dagar i förväg. Fortsatt nyttjande av tjänsten efter
@@ -118,7 +114,7 @@ export default function Villkor() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">10. Tillämplig lag</h2>
+                <h2 className="font-serif text-2xl mb-3">10. Tillämplig lag</h2>
                 <p>
                   Dessa villkor regleras av svensk rätt. Tvister ska i första hand lösas genom
                   dialog. I andra hand kan tvisten hänskjutas till Allmänna reklamationsnämnden (ARN)
@@ -127,17 +123,17 @@ export default function Villkor() {
               </div>
 
               <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-3">11. Kontakt</h2>
+                <h2 className="font-serif text-2xl mb-3">11. Kontakt</h2>
                 <p>
                   Vid frågor om dessa villkor, kontakta oss på{" "}
-                  <a href="mailto:info@korancenter.se" className="underline" style={{ color: "#7B3FB0" }}>
+                  <a href="mailto:info@korancenter.se" className="text-brand link-underline">
                     info@korancenter.se
                   </a>.
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-gray-100">
-                <Link href="/" className="text-sm font-medium" style={{ color: "#7B3FB0" }}>
+              <div className="pt-4 border-t border-sand">
+                <Link href="/" className="text-sm font-medium text-brand link-underline">
                   ← Tillbaka till startsidan
                 </Link>
               </div>
