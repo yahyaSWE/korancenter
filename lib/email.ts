@@ -308,6 +308,16 @@ export async function sendPaymentFailedEmail({
   });
 }
 
+const SPAM_NOTICE = `
+      <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:14px 16px;margin:18px 0">
+        <p style="margin:0 0 4px;color:#92400E;font-weight:600;font-size:14px">Håll utkik i skräpposten</p>
+        <p style="margin:0;color:#B45309;font-size:13px;line-height:1.5">
+          Våra mejl hamnar ibland i skräppost eller spam. Hittade du det här mejlet där, markera det som
+          "inte skräppost" och lägg till oss som kontakt – då hamnar kommande mejl om betalning, inloggning
+          och kursstart i din inkorg.
+        </p>
+      </div>`;
+
 export async function sendApprovalEmail({
   toEmail,
   applicantName,
@@ -336,7 +346,7 @@ export async function sendApprovalEmail({
            style="display:inline-block;background:#7B3FB0;color:white;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600">
           Betala via Stripe
         </a>
-        <p style="margin:12px 0 0;color:#7B3FB0;font-size:12px">Faktureras var 3:e månad – avbokas när som helst.</p>
+        <p style="margin:12px 0 0;color:#7B3FB0;font-size:12px">Faktureras månadsvis – avbokas när som helst.</p>
       </div>`
     : "";
 
@@ -378,6 +388,7 @@ export async function sendApprovalEmail({
           </p>
           ${checkoutBlock}
           ${passwordBlock}
+          ${SPAM_NOTICE}
           <p style="color:#999;font-size:12px;text-align:center;margin-top:24px">
             Frågor? Kontakta oss på <a href="mailto:info@korancenter.se" style="color:#7B3FB0">info@korancenter.se</a><br/>
             <strong>Korancenter</strong>
@@ -414,7 +425,7 @@ export async function sendApplicationStatusEmail({
   };
 
   const messages: Record<string, string> = {
-    approved: `Vi är glada att meddela att din ansökan till <strong>${courseName}</strong> har <strong>godkänts</strong>! Vi kontaktar dig snart med betalningsinformation (3 månader i förväg) och uppstartsdetaljer.`,
+    approved: `Vi är glada att meddela att din ansökan till <strong>${courseName}</strong> har <strong>godkänts</strong>! Vi kontaktar dig snart med betalningsinformation (månadsvis i förväg) och uppstartsdetaljer.`,
     rejected: `Tyvärr kan vi inte ta emot din ansökan till <strong>${courseName}</strong> just nu.`,
     redirected: `Efter att ha granskat din ansökan till <strong>${courseName}</strong> har vi flyttat den vidare till <strong>${redirectCourseName ?? "en annan kurs"}</strong> som passar din nuvarande nivå bättre. Du behöver inte ansöka igen. Den nya kursens lärare granskar nu ansökan och du får ett separat besked med betalningslänk när den godkänns.`,
   };
@@ -429,6 +440,7 @@ export async function sendApplicationStatusEmail({
         <p>Hej ${applicantName},</p>
         <p>${messages[status]}</p>
         ${notes ? `<p style="background:#f9f9f9;padding:12px;border-radius:8px;color:#555"><em>"${notes}"</em></p>` : ""}
+        ${status === "rejected" ? "" : SPAM_NOTICE}
         <p style="margin-top:24px">Med vänliga hälsningar,<br/><strong>Korancenter</strong></p>
       </div>
     `,

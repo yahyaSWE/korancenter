@@ -18,7 +18,7 @@ export default function Bekraftelse() {
             Tack för din betalning. Din kursplats är nu aktiverad och prenumerationen är igång.
           </p>
           <p className="text-gray-400 text-sm mb-8">
-            Du debiteras var tredje månad. Du kan när som helst avsluta prenumerationen direkt i din elevportal.
+            Du debiteras månadsvis. Du kan när som helst avsluta prenumerationen direkt i din elevportal.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link

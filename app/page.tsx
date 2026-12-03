@@ -255,7 +255,7 @@ export default async function Home() {
                 { q: "Vad händer om läraren måste ställa in en lektion?", a: "Läraren kommer försöka ersätta lektionen på annan tid." },
                 { q: "Kan man ansöka till en fullsatt kurs?", a: "Ja. Ansökan visas som väntande hos läraren, som kan utöka gruppen med en plats eller hänvisa dig till en annan passande grupp." },
                 { q: "Är kurserna för alla åldrar?", a: "Ja, vi tar emot elever från 11 år och uppåt. Barn och unga undervisas med anpassad pedagogik." },
-                { q: "Hur betalar jag?", a: "Betalning sker för 3 månader i taget i förväg. Vi fakturerar via Stripe och du kan betala med kort eller Klarna." },
+                { q: "Hur betalar jag?", a: "Betalning sker månadsvis i förväg. Vi fakturerar via Stripe och du kan betala med kort eller Klarna." },
               ].map((faq, i) => (
                 <details key={i} className="group bg-gray-50 rounded-xl border border-gray-100 overflow-hidden">
                   <summary className="px-5 py-4 cursor-pointer font-semibold text-gray-900 flex items-center justify-between list-none">

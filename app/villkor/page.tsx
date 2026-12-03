@@ -39,13 +39,9 @@ export default function Villkor() {
               <div>
                 <h2 className="text-xl font-bold text-gray-900 mb-3">3. Betalning</h2>
                 <p>
-                  Kursavgiften betalas i förskott var tredje månad via Stripe (kort) eller Klarna.
+                  Kursavgiften betalas månadsvis i förskott via Stripe (kort) eller Klarna.
                   Avgiften debiteras automatiskt vid varje ny betalningsperiod. Priserna anges
                   inklusive moms om inget annat anges.
-                </p>
-                <p className="mt-3">
-                  Betalning för tre månader i förväg ger möjlighet till reducerat pris enligt
-                  aktuell prislista. Kontakta oss för mer information.
                 </p>
               </div>
 

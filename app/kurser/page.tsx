@@ -59,9 +59,9 @@ const faqs = [
   { q: "Vad händer om läraren måste ställa in en lektion?", a: "Läraren kommer försöka ersätta lektionen på annan tid." },
   { q: "Kan man ansöka till en fullsatt kurs?", a: "Ja. Ansökan visas som väntande hos läraren, som kan utöka gruppen med en plats eller hänvisa dig till en annan passande grupp." },
   { q: "Är kurserna för alla åldrar?", a: "Ja, vi tar emot elever från 11 år och uppåt. Barn och unga undervisas med anpassad pedagogik." },
-  { q: "Hur betalar jag?", a: "Betalning sker för 3 månader i taget i förväg. Vi fakturerar via Stripe och du kan betala med kort (Visa/Mastercard) eller Klarna." },
-  { q: "Varför betalar man för 3 månader åt gången?", a: "Vi arbetar med 3-månadersperioder för att säkerställa engagemang och kontinuitet i studierna. Det ger också bättre förutsättningar för att nå resultat och upprätthålla en seriös och strukturerad nivå i undervisningen." },
-  { q: "Vad händer om man vill avsluta sina studier innan 3 månader?", a: "Anmälan gäller för hela 3-månadersperioden och avgiften återbetalas inte vid avbrutna studier." },
+  { q: "Hur betalar jag?", a: "Betalning sker månadsvis i förväg. Vi fakturerar via Stripe och du kan betala med kort (Visa/Mastercard) eller Klarna." },
+  { q: "Jag har inte fått något mejl om min ansökan?", a: "Kolla din skräppost eller spam-mapp – mejlet om att din ansökan är godkänd hamnar ibland där. Markera det gärna som \"inte skräppost\" så hamnar framtida mejl från oss i inkorgen." },
+  { q: "Vad händer om man vill avsluta sina studier?", a: "Du kan avsluta prenumerationen när som helst i din elevportal. Du behåller tillgången till kursen månaden ut, och redan betalda avgifter återbetalas inte." },
 ];
 
 function SpotsBar({ enrolled, max }: { enrolled: number; max: number | null }) {
@@ -244,7 +244,11 @@ export default function Kurser() {
                     ? "Läraren kan nu utöka gruppen med en plats eller hänvisa dig till en annan grupp. Du får svar via e-post."
                     : "Du får svar via e-post när läraren granskat din ansökan."}
                 </p>
-                <p className="text-xs text-gray-400 mb-6">Vid godkännande faktureras <strong>3 månader i förväg</strong> ({((applyCourse.price_sek * 3) / 100).toLocaleString("sv-SE")} kr).</p>
+                <div className="rounded-xl p-3 mb-4 text-sm bg-amber-50 border border-amber-200 text-amber-800 text-left">
+                  <p className="font-semibold mb-0.5">Håll utkik i skräpposten</p>
+                  <p className="text-amber-700">Vårt mejl med besked och betalningslänk kan hamna i skräppost eller spam. Hittar du det inte i inkorgen, kolla där och markera det som &quot;inte skräppost&quot;.</p>
+                </div>
+                <p className="text-xs text-gray-400 mb-6">Vid godkännande faktureras <strong>månadsvis i förväg</strong> ({(applyCourse.price_sek / 100).toLocaleString("sv-SE")} kr/mån).</p>
                 <button onClick={() => setApplyCourse(null)} className="text-sm text-gray-400 hover:text-gray-600 underline">Stäng</button>
               </div>
             ) : (
@@ -258,7 +262,7 @@ export default function Kurser() {
                 {/* Payment info banner */}
                 <div className="rounded-xl p-4 text-sm" style={{ backgroundColor: "#F5EEFF" }}>
                   <p className="font-semibold mb-1" style={{ color: "#7B3FB0" }}>Betalningsinformation</p>
-                  <p className="text-gray-600">Vid godkänd ansökan faktureras <strong>3 månader i förväg</strong> ({((applyCourse.price_sek * 3) / 100).toLocaleString("sv-SE")} kr = {applyCourse.sessions_per_week * 12} lektioner).</p>
+                  <p className="text-gray-600">Vid godkänd ansökan faktureras <strong>månadsvis i förväg</strong> ({(applyCourse.price_sek / 100).toLocaleString("sv-SE")} kr/mån = ca {applyCourse.sessions_per_week * 4} lektioner).</p>
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-gray-500 mb-1">Namn *</label>
@@ -420,7 +424,7 @@ export default function Kurser() {
               </div>
             )}
             <p className="text-center text-sm text-gray-400 mt-8">
-              Betalning sker säkert via Stripe (Visa/Mastercard) eller Klarna. Fakturering per 3-månadersperiod i förväg.
+              Betalning sker säkert via Stripe (Visa/Mastercard) eller Klarna. Fakturering månadsvis i förväg.
             </p>
           </div>
         </section>
