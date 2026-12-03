@@ -2,7 +2,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { teachers } from "@/lib/teachers";
-import { ArchFrame, ArchBadge, ArchMark } from "@/components/Arch";
+import { ArchFrame, ArchBadge, ArchMark, GeometricPattern } from "@/components/Arch";
 
 const disciplines = [
   {
@@ -44,8 +44,9 @@ export default function Home() {
       <Navbar />
       <main className="flex-1 bg-ivory text-ink">
         {/* Hero */}
-        <section className="border-b border-sand/70">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28 grid lg:grid-cols-[1.15fr_1fr] gap-14 lg:gap-20 items-center">
+        <section className="relative overflow-hidden border-b border-sand/70">
+          <GeometricPattern className="opacity-25 [mask-image:radial-gradient(ellipse_60%_75%_at_78%_50%,black_20%,transparent_75%)] max-lg:[mask-image:radial-gradient(ellipse_90%_45%_at_50%_80%,black_15%,transparent_75%)]" />
+          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28 grid lg:grid-cols-[1.15fr_1fr] gap-14 lg:gap-20 items-center">
             <div>
               <h1 className="font-serif text-[2.6rem] sm:text-5xl lg:text-[3.6rem] leading-[1.08] tracking-tight mb-7">
                 Lär dig läsa och memorera Koranen

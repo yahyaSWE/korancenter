@@ -46,6 +46,37 @@ export function ArchMark({ className = "w-8 h-12", color = BRAND }: { className?
   );
 }
 
+/**
+ * Svagt islamiskt stjärnmönster (åttauddig stjärna, khatam) som bakgrund.
+ * Placeras i en sektion med `relative overflow-hidden`. Masken tonar ut mönstret mot kanterna
+ * så att det ligger bakom valvet och inte under brödtexten.
+ */
+export function GeometricPattern({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
+      aria-hidden
+    >
+      <defs>
+        <pattern id="kc-khatam" width="80" height="80" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="#B7862E" strokeWidth="1">
+            {/* Åttauddig stjärna av två kvadrater */}
+            <rect x="23" y="23" width="34" height="34" />
+            <rect x="23" y="23" width="34" height="34" transform="rotate(45 40 40)" />
+            <circle cx="40" cy="40" r="7" />
+            {/* Linjer som binder ihop stjärnorna till ett nät */}
+            <path d="M0 40H16M64 40H80M40 0V16M40 64V80" />
+            <path d="M0 0L23 23M80 0L57 23M0 80L23 57M80 80L57 57" />
+            {/* Små romber där fyra rutor möts */}
+            <path d="M0 -10L10 0L0 10L-10 0Z M80 -10L90 0L80 10L70 0Z M0 70L10 80L0 90L-10 80Z M80 70L90 80L80 90L70 80Z" />
+          </g>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#kc-khatam)" />
+    </svg>
+  );
+}
+
 /** Ljus sidrubrik för undersidor. */
 export function PageHeader({ eyebrow, title, lead, narrow = false }: {
   eyebrow?: string;
